@@ -248,17 +248,18 @@
 
 // Analítica y atribución propias para AlianzaIA. No escribe en el navegador ni envía
 // eventos hasta que la persona acepta la medición. Los datos se agregan con los de
-// las demás webs del grupo en el colector de AES, sin nombre, email ni IP completa.
+// Colector propio de la Alianza (Lambda alianzaia-web-eventos, S3 Madrid, 90 días), sin nombre, email ni IP.
 (function(){
   'use strict';
-  var ENDPOINT='https://asociacionstartups.es/api/alta';
+  var ENDPOINT='https://rzn6tmfvh3dr4vehapgl5kx5ua0nqgjr.lambda-url.eu-south-2.on.aws/';var CVER='2';var EN=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;
   var TTL=30*24*60*60*1000;
   var KEYS=['ai_utm','ai_utm_last','ai_sid','ai_exp'];
   var sent={};
   function get(k){try{return localStorage.getItem(k)||''}catch(_){return ''}}
   function put(k,v){try{localStorage.setItem(k,v)}catch(_){}}
   function del(){KEYS.forEach(function(k){try{localStorage.removeItem(k)}catch(_){}})}
-  function consent(){return Number(get('ai_consent_exp'))>Date.now()&&get('ai_analytics_consent')==='yes'}
+  function vigente(){return Number(get('ai_consent_exp'))>Date.now()&&get('ai_consent_ver')===CVER}
+  function consent(){return vigente()&&get('ai_analytics_consent')==='yes'}
   function uuid(){return window.crypto&&crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36)}
   function collect(){
     if(!consent()){del();return}
@@ -273,16 +274,22 @@
     if(!consent()||!(/^(consent_update|page_view|cta_click|form_start|form_step|form_submit_success|form_submit_error|outbound_click|file_download)$/).test(evento))return;
     var key=evento+'|'+(detalle||'');if(sent[key])return;sent[key]=1;collect();
     var body=JSON.stringify({tipo:'evento',evento:evento,detalle:detalle||'',analyticsConsent:true,site:'alianzaia',utm:get('ai_utm'),utmLast:get('ai_utm_last'),sid:get('ai_sid'),opKey:uuid(),event_id:uuid(),ruta:location.pathname,referrer:document.referrer||'',device:device(),is_qa:new URLSearchParams(location.search).get('qa')==='1'});
-    fetch(ENDPOINT,{method:'POST',mode:'cors',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).catch(function(){});
+    fetch(ENDPOINT,{method:'POST',mode:'cors',headers:{'Content-Type':'application/json'},body:body,keepalive:true,credentials:'omit'}).catch(function(){});
   };
   function page(){window.aiTrack('page_view',document.title.slice(0,100))}
+  var TX=EN?{t:'Your privacy',x:'We use our own cookies. Necessary cookies make the website work. With your permission, we will also use analytics cookies to understand how the website is used and improve it. You can accept them, reject them or choose. More information in the <a href="/en/cookies.html">Cookie Policy</a> and the <a href="/en/privacidad.html">Privacy Policy</a>.',r:'Reject all',a:'Accept all',c:'Settings',t2:'Cookie settings',x2:'Choose which cookies you accept. You can change your choice at any time from «Cookie settings» in the website footer.',n:'Necessary',na:'Always active',nx:'They remember this choice and keep you signed in to the members’ platform.',an:'Analytics',ax:'They help us know which pages are visited, which campaigns work and at which form step people drop off: the Alliance’s own measurement. We never store what you type in a form. Provider: Alliance (on Amazon Web Services, Spain).',g:'Save my choice',f:'Cookie settings'}:{t:'Tu privacidad',x:'Usamos cookies propias. Las necesarias hacen que la web funcione. Con tu permiso, usaremos también cookies analíticas, para entender cómo se usa la web y mejorarla. Puedes aceptarlas, rechazarlas o elegir. Más información en la <a href="/cookies.html">Política de Cookies</a> y la <a href="/privacidad.html">Política de Privacidad</a>.',r:'Rechazar todas',a:'Aceptar todas',c:'Configurar',t2:'Configurar cookies',x2:'Elige qué cookies aceptas. Puedes cambiar tu elección cuando quieras desde «Configurar cookies», en el pie de la web.',n:'Necesarias',na:'Siempre activas',nx:'Permiten recordar esta elección y mantener tu sesión en la plataforma de miembros.',an:'Analíticas',ax:'Nos ayudan a saber qué páginas se visitan, qué campañas funcionan y en qué paso del formulario se abandona: medición propia de la Alianza. Nunca guardamos lo que escribes en un formulario. Proveedor: Alianza (en Amazon Web Services, España).',g:'Guardar mi elección',f:'Configurar cookies'};
+  function elegir(c){put('ai_analytics_consent',c);put('ai_consent_exp',String(Date.now()+365*24*60*60*1000));put('ai_consent_ver',CVER);if(c==='yes'){collect();window.aiTrack('consent_update','granted');page()}else del();var b=document.getElementById('ai-analytics-choice');if(b)b.remove()}
   function banner(){
-    if(document.getElementById('ai-analytics-choice'))return;
-    var box=document.createElement('section');box.id='ai-analytics-choice';box.setAttribute('aria-label','Preferencias de medición');
-    box.style.cssText='position:fixed;bottom:14px;left:14px;right:14px;max-width:680px;margin:auto;z-index:9999;background:#fff;color:#17233b;padding:18px;border:1px solid #ccd3dd;border-radius:14px;box-shadow:0 4px 25px #0003;font:15px/1.5 sans-serif';
-    box.innerHTML='<p style="margin:0 0 12px">¿Nos permites medir el uso de la web mediante un identificador aleatorio de sesión y saber qué campañas funcionan? Es opcional. <a href="/cookies.html">Más información</a></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" style="padding:9px 14px;border:1px solid #031fff;border-radius:8px;background:#031fff;color:#fff;font-weight:700" data-choice="yes">Aceptar medición</button><button type="button" style="padding:9px 14px;border:1px solid #031fff;border-radius:8px;background:#031fff;color:#fff;font-weight:700" data-choice="no">Rechazar medición</button></div>';
-    box.addEventListener('click',function(e){var c=e.target.getAttribute('data-choice');if(c!=='yes'&&c!=='no')return;put('ai_analytics_consent',c);put('ai_consent_exp',String(Date.now()+365*24*60*60*1000));if(c==='yes'){collect();window.aiTrack('consent_update','granted');page()}else del();box.remove()});document.body.appendChild(box);
+    var old=document.getElementById('ai-analytics-choice');if(old)old.remove();
+    var BTN='padding:9px 14px;border:1px solid #031fff;border-radius:8px;background:#031fff;color:#fff;font:700 14px/1.2 inherit;cursor:pointer;min-width:150px';
+    var box=document.createElement('section');box.id='ai-analytics-choice';box.setAttribute('role','dialog');box.setAttribute('aria-label',TX.t);
+    box.style.cssText='position:fixed;bottom:14px;left:14px;right:14px;max-width:680px;margin:auto;z-index:9999;background:#fff;color:#17233b;padding:18px;border:1px solid #ccd3dd;border-radius:14px;box-shadow:0 4px 25px #0003;font:15px/1.5 sans-serif;max-height:85vh;overflow:auto';
+    function capa1(){box.innerHTML='<strong style="display:block;margin:0 0 6px;font-size:16px">'+TX.t+'</strong><p style="margin:0 0 12px">'+TX.x+'</p><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button type="button" style="'+BTN+'" data-choice="no">'+TX.r+'</button><button type="button" style="'+BTN+'" data-choice="yes">'+TX.a+'</button><button type="button" style="background:none;border:0;color:#031fff;text-decoration:underline;cursor:pointer;font:inherit;padding:4px" data-choice="cfg">'+TX.c+'</button></div>'}
+    function capa2(){var on=get('ai_analytics_consent')==='yes'&&vigente();box.innerHTML='<strong style="display:block;margin:0 0 6px;font-size:16px">'+TX.t2+'</strong><p style="margin:0 0 12px">'+TX.x2+'</p><p style="margin:0 0 10px"><strong>'+TX.n+'</strong> · '+TX.na+'<br>'+TX.nx+'</p><label style="display:block;margin:0 0 14px;cursor:pointer"><input type="checkbox" id="ai-chk-analitica"'+(on?' checked':'')+'> <strong>'+TX.an+'</strong><br>'+TX.ax+'</label><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" style="'+BTN+'" data-choice="no">'+TX.r+'</button><button type="button" style="'+BTN+'" data-choice="save">'+TX.g+'</button><button type="button" style="'+BTN+'" data-choice="yes">'+TX.a+'</button></div>'}
+    box.addEventListener('click',function(e){var c=e.target.getAttribute&&e.target.getAttribute('data-choice');if(!c)return;if(c==='cfg'){capa2();return}if(c==='save'){var k=document.getElementById('ai-chk-analitica');elegir(k&&k.checked?'yes':'no');return}if(c==='yes'||c==='no')elegir(c)});
+    capa1();document.body.appendChild(box);
   }
+  function ajustes(){banner();var b=document.querySelector('#ai-analytics-choice [data-choice=cfg]');if(b)b.click()}
   document.addEventListener('click',function(ev){
     var a=ev.target&&ev.target.closest&&ev.target.closest('a,button');if(!a)return;
     var label=a.getAttribute('data-ai-cta')||a.getAttribute('data-aes-cta')||((a.textContent||'').trim().slice(0,80));
@@ -290,6 +297,6 @@
     if(a.tagName==='A'&&a.hasAttribute('data-analytics-id')&&(/\.(pdf|docx?|xlsx?|pptx?|zip)$/i).test((a.getAttribute('href')||'').split('?')[0]))window.aiTrack('file_download',a.getAttribute('data-analytics-id'));
     if(a.tagName==='A'&&/^https?:/i.test(a.href)){try{var u=new URL(a.href);if(u.origin!==location.origin)window.aiTrack('outbound_click',u.hostname)}catch(_){}}
   },true);
-  var pref=document.createElement('button');pref.type='button';pref.textContent='Configurar cookies';pref.style.cssText='background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;padding:0;font:inherit';pref.addEventListener('click',banner);var footer=document.querySelector('footer .footer-legal-links')||document.querySelector('footer');if(footer)footer.appendChild(pref);
-  collect();if(consent())page();else if(Number(get('ai_consent_exp'))<=Date.now())banner();
+  var pref=document.createElement('button');pref.type='button';pref.textContent=TX.f;pref.style.cssText='background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;padding:0;font:inherit';pref.addEventListener('click',ajustes);var footer=document.querySelector('footer .footer-legal-links')||document.querySelector('footer');if(footer)footer.appendChild(pref);
+  if(!vigente()){del();banner()}else{collect();if(consent())page()}
 })();
