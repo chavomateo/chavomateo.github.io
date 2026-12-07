@@ -17,7 +17,6 @@
   if (!root) return;
 
   // Recepción propia (AWS Madrid, 4-nov-2026): Lambda alianzaia-unete → aviso a info@ + acuse.
-  // FormSubmit queda de respaldo por si la nuestra fallara.
   var ENDPOINT = "https://62hcp7upyhlrywx35cmov5isa40rijtx.lambda-url.eu-south-2.on.aws/";
 
   // ---------------- i18n: detección de idioma ----------------
@@ -236,7 +235,8 @@
         como_l:"¿Cómo nos conociste?", como_opts:["Evento","Recomendación","Redes / LinkedIn","Prensa","Búsqueda","Otro"],
         contacto:'Acepto que la Alianza me contacte sobre mi solicitud de adhesión. <a href="privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a>.',
         principios:'Acepto los Principios de la Alianza: una IA ética, inclusiva y competitiva.',
-        rgpd:'He leído y acepto la <a href="privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a> y el tratamiento de mis datos (RGPD/LGPD).',
+        rgpd:'He leído la <a href="privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a>.',
+        capa1:'Responsable: Alianza Iberoamericana de IA, S.L. Finalidad: tramitar tu solicitud de adhesión. Puedes ejercer tus derechos en <a href="mailto:info@alianzaia.org">info@alianzaia.org</a>. Más información en la <a href="privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a>.',
         newsletter:'Quiero recibir la newsletter y comunicaciones de la Alianza.'
       }
     },
@@ -376,7 +376,8 @@
         como_l:"How did you hear about us?", como_opts:["Event","Referral","Social media / LinkedIn","Press","Search","Other"],
         contacto:'I agree that the Alliance may contact me about my membership application. <a href="privacidad.html" target="_blank" rel="noopener">Privacy Policy</a>.',
         principios:'I accept the Alliance’s Principles: ethical, inclusive and competitive AI.',
-        rgpd:'I have read and accept the <a href="privacidad.html" target="_blank" rel="noopener">Privacy Policy</a> and the processing of my data (GDPR/LGPD).',
+        rgpd:'I have read the <a href="privacidad.html" target="_blank" rel="noopener">Privacy Policy</a>.',
+        capa1:'Controller: Alianza Iberoamericana de IA, S.L. Purpose: to process your membership application. You can exercise your rights at <a href="mailto:info@alianzaia.org">info@alianzaia.org</a>. More information in the <a href="privacidad.html" target="_blank" rel="noopener">Privacy Policy</a>.',
         newsletter:'I would like to receive the Alliance’s newsletter and communications.'
       }
     }
@@ -591,6 +592,7 @@
     box.appendChild(el('<div class="wz-field"><label class="wz-opt wz-consent"><input type="checkbox" name="consent_principios" required'+(S.data.consent_principios?" checked":"")+'> <span>'+cs.principios+'<span class="wz-req"> *</span></span></label></div>'));
     box.appendChild(el('<div class="wz-field"><label class="wz-opt wz-consent"><input type="checkbox" name="consent_rgpd" required'+(S.data.consent_rgpd?" checked":"")+'> <span>'+cs.rgpd+'<span class="wz-req"> *</span></span></label></div>'));
     box.appendChild(el('<div class="wz-field"><label class="wz-opt wz-consent"><input type="checkbox" name="opt_newsletter"'+(S.data.opt_newsletter?" checked":"")+'> <span>'+cs.newsletter+'</span></label></div>'));
+    box.appendChild(el('<p class="wz-p wz-capa1" style="font-size:.85em;opacity:.8;margin-top:.5em">'+cs.capa1+'</p>'));
     var lbl = ligera ? t('submit_light') : t('submit_full');
     navBtns(wrap.querySelector(".wz-nav"), 3, function(scope){
       if(validate(scope)){ collect(scope); submit(); }
