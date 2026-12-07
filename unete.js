@@ -495,6 +495,9 @@
   function render(){
     root.innerHTML="";
     updateProgress();
+    // Embudo del formulario: un evento por paso alcanzado (solo con consentimiento; sin datos de la persona)
+    if(S.step===1&&window.aiTrack) window.aiTrack("form_start","alianzaia_adhesion");
+    if(S.step>=2&&S.step<=4&&window.aiTrack) window.aiTrack("form_step","alianzaia_adhesion_paso"+S.step+"_"+(S.type||"na"));
     if(S.step===0) return renderPerfil();
     if(S.step===1) return renderCaptura();
     if(S.step===2) return renderEsquema("paso2");
