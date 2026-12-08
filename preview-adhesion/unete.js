@@ -23,6 +23,7 @@
   var WZ = document.getElementById("unete-wizard");
   var COND_URL = WZ ? (WZ.getAttribute("data-condiciones-url") || "").trim() : "";
   var COND_VER = WZ ? (WZ.getAttribute("data-condiciones-version") || "").trim() : "";
+  var PRINC_URL = WZ ? (WZ.getAttribute("data-principios-url") || "").trim() : "";
   var ENDPOINT = "https://62hcp7upyhlrywx35cmov5isa40rijtx.lambda-url.eu-south-2.on.aws/";
 
   // ---------------- i18n: detección de idioma ----------------
@@ -31,7 +32,6 @@
     return l.slice(0,2) === "en" ? "en" : "es";
   }
   var LANG = wzLang();
-  var PRIV = LANG === "en" ? "/en/privacidad.html" : "/privacidad.html";
 
   // ---------------- i18n: UI chrome (mecánico, ES+EN) ----------------
   var UI = {
@@ -49,8 +49,8 @@
       registering:"Registrando tu solicitud…",
       registered:"Solicitud registrada. Te contactaremos muy pronto.",
       send_error:'No hemos podido registrar la solicitud automáticamente. Escríbenos a <a href="mailto:info@alianzaia.org">info@alianzaia.org</a> y la tramitamos.',
-      submit_light:"Enviar solicitud de adhesión",
-      submit_full:"Enviar solicitud de adhesión",
+      submit_light:"Solicita tu adhesión",
+      submit_full:"Solicita tu adhesión",
       back_home:"Volver al inicio",
       grp_ibero:"🌎 Iberoamérica",
       grp_europa:"🇪🇺 Europa",
@@ -74,8 +74,8 @@
       registering:"Registering your application…",
       registered:"Application registered. We’ll be in touch very soon.",
       send_error:'We couldn’t register your application automatically. Please email us at <a href="mailto:info@alianzaia.org">info@alianzaia.org</a> and we’ll handle it.',
-      submit_light:"Send membership application",
-      submit_full:"Send membership application",
+      submit_light:"Apply for membership",
+      submit_full:"Apply for membership",
       back_home:"Back to home",
       grp_ibero:"🌎 Ibero-America",
       grp_europa:"🇪🇺 Europe",
@@ -241,11 +241,12 @@
       CONSENT: {
         tel_l:"Teléfono de contacto", tel_ph:"+34 …", tel_help:"Opcional; agiliza la coordinación.",
         como_l:"¿Cómo nos conociste?", como_opts:["Evento","Recomendación","Redes / LinkedIn","Prensa","Búsqueda","Otro"],
-        contacto:'Acepto que la Alianza me contacte sobre mi solicitud de adhesión. <a href="'+PRIV+'" target="_blank" rel="noopener">Política de Privacidad</a>.',
+        contacto:'Acepto que la Alianza me contacte sobre mi solicitud de adhesión. <a href="privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a>.',
         principios:'Acepto los Principios de la Alianza: una IA ética, inclusiva y competitiva.',
-        rgpd:'He leído la <a href="'+PRIV+'" target="_blank" rel="noopener">Política de Privacidad</a>.',
-        capa1:'Responsable: Alianza Iberoamericana de IA, S.L. Finalidad: tramitar tu solicitud de adhesión. Puedes ejercer tus derechos en <a href="mailto:info@alianzaia.org">info@alianzaia.org</a>. Más información en la <a href="'+PRIV+'" target="_blank" rel="noopener">Política de Privacidad</a>.',
-        condiciones:function(u){ return 'Acepto las <a href="'+u+'" target="_blank" rel="noopener">condiciones de adhesión</a> de la Alianza.'; },
+        rgpd:'He leído la <a href="privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a>.',
+        capa1:'Responsable: Alianza Iberoamericana de IA, S.L. Finalidad: gestionar tu solicitud de adhesión y, si se acepta, tu relación con la Alianza; con tu consentimiento, enviarte la newsletter. Base: medidas precontractuales y ejecución de la adhesión; consentimiento para la newsletter. Destinatarios: no cedemos datos salvo obligación legal; usamos proveedores encargados del tratamiento, algunos en EE. UU. con garantías adecuadas. Derechos: acceso, rectificación, supresión y demás en <a href="mailto:info@alianzaia.org">info@alianzaia.org</a>. Más información en la <a href="privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a>.',
+        condiciones:function(u,p){ return 'He leído y acepto las <a href="'+u+'" target="_blank" rel="noopener">Condiciones de Adhesión</a> y comparto los <a href="'+p+'" target="_blank" rel="noopener">Principios de la Alianza</a>. Declaro que tengo facultades para solicitar la adhesión en nombre de mi entidad o, si no las tengo, que la solicito como enlace técnico, sin comprometer a mi institución.'; },
+        logo:'Autorizo a la Alianza a mostrar el nombre y el logotipo de mi entidad como miembro en su web y en sus materiales. Puedo retirar esta autorización en cualquier momento.',
         newsletter:'Quiero recibir la newsletter y comunicaciones de la Alianza.'
       }
     },
@@ -384,11 +385,12 @@
       CONSENT: {
         tel_l:"Contact phone", tel_ph:"+44 …", tel_help:"Optional; it speeds up coordination.",
         como_l:"How did you hear about us?", como_opts:["Event","Referral","Social media / LinkedIn","Press","Search","Other"],
-        contacto:'I agree that the Alliance may contact me about my membership application. <a href="'+PRIV+'" target="_blank" rel="noopener">Privacy Policy</a>.',
+        contacto:'I agree that the Alliance may contact me about my membership application. <a href="privacidad.html" target="_blank" rel="noopener">Privacy Policy</a>.',
         principios:'I accept the Alliance’s Principles: ethical, inclusive and competitive AI.',
-        rgpd:'I have read the <a href="'+PRIV+'" target="_blank" rel="noopener">Privacy Policy</a>.',
-        capa1:'Controller: Alianza Iberoamericana de IA, S.L. Purpose: to process your membership application. You can exercise your rights at <a href="mailto:info@alianzaia.org">info@alianzaia.org</a>. More information in the <a href="'+PRIV+'" target="_blank" rel="noopener">Privacy Policy</a>.',
-        condiciones:function(u){ return 'I accept the Alliance’s <a href="'+u+'" target="_blank" rel="noopener">membership terms</a>.'; },
+        rgpd:'I have read the <a href="privacidad.html" target="_blank" rel="noopener">Privacy Policy</a>.',
+        capa1:'Controller: Alianza Iberoamericana de IA, S.L. Purpose: to manage your membership application and, if accepted, your relationship with the Alliance; with your consent, to send you the newsletter. Legal basis: pre-contractual measures and performance of the membership; consent for the newsletter. Recipients: we do not disclose data unless legally required; we use service providers acting as processors, some in the USA with appropriate safeguards. Rights: access, rectification, erasure and others at <a href="mailto:info@alianzaia.org">info@alianzaia.org</a>. More information in the <a href="privacidad.html" target="_blank" rel="noopener">Privacy Policy</a>.',
+        condiciones:function(u,p){ return 'I have read and accept the <a href="'+u+'" target="_blank" rel="noopener">Membership Terms</a> and share the <a href="'+p+'" target="_blank" rel="noopener">Principles of the Alliance</a>. I declare that I am authorised to apply for membership on behalf of my entity or, if not, that I am applying as a technical liaison, without committing my institution.'; },
+        logo:'I authorise the Alliance to display my entity’s name and logo as a member on its website and in its materials. I can withdraw this authorisation at any time.',
         newsletter:'I would like to receive the Alliance’s newsletter and communications.'
       }
     }
@@ -607,16 +609,21 @@
     box.appendChild(el(fieldHTML({n:"telefono",l:cs.tel_l,t:"tel",req:false,ph:cs.tel_ph,help:cs.tel_help})));
     box.appendChild(el(fieldHTML({n:"como_conociste",l:cs.como_l,t:"select",req:false,opts:cs.como_opts})));
     if(COND_URL){
-      box.appendChild(el('<div class="wz-field"><label class="wz-opt wz-consent"><input type="checkbox" name="consent_condiciones" required'+(S.data.consent_condiciones?" checked":"")+'> <span>'+cs.condiciones(esc(COND_URL))+'<span class="wz-req"> *</span></span></label></div>'));
+      box.appendChild(el('<div class="wz-field"><label class="wz-opt wz-consent"><input type="checkbox" name="consent_condiciones" required'+(S.data.consent_condiciones?" checked":"")+'> <span>'+cs.condiciones(esc(COND_URL),esc(PRINC_URL||"principios.html"))+'<span class="wz-req"> *</span></span></label></div>'));
+    } else {
+      box.appendChild(el('<div class="wz-field"><label class="wz-opt wz-consent"><input type="checkbox" name="consent_principios" required'+(S.data.consent_principios?" checked":"")+'> <span>'+cs.principios+'<span class="wz-req"> *</span></span></label></div>'));
     }
-    box.appendChild(el('<div class="wz-field"><label class="wz-opt wz-consent"><input type="checkbox" name="consent_principios" required'+(S.data.consent_principios?" checked":"")+'> <span>'+cs.principios+'<span class="wz-req"> *</span></span></label></div>'));
     box.appendChild(el('<div class="wz-field"><label class="wz-opt wz-consent"><input type="checkbox" name="consent_rgpd" required'+(S.data.consent_rgpd?" checked":"")+'> <span>'+cs.rgpd+'<span class="wz-req"> *</span></span></label></div>'));
+    if(COND_URL){
+      box.appendChild(el('<div class="wz-field"><label class="wz-opt wz-consent"><input type="checkbox" name="opt_logo"'+(S.data.opt_logo?" checked":"")+'> <span>'+cs.logo+'</span></label></div>'));
+    }
     box.appendChild(el('<div class="wz-field"><label class="wz-opt wz-consent"><input type="checkbox" name="opt_newsletter"'+(S.data.opt_newsletter?" checked":"")+'> <span>'+cs.newsletter+'</span></label></div>'));
-    box.appendChild(el('<p class="wz-p wz-capa1" style="font-size:.85em;opacity:.8;margin-top:.5em">'+cs.capa1+'</p>'));
     var lbl = ligera ? t('submit_light') : t('submit_full');
     navBtns(wrap.querySelector(".wz-nav"), 3, function(scope){
       if(validate(scope)){ collect(scope); submit(); }
     }, lbl);
+    // Información básica de protección de datos, debajo del botón (Legal, 8-dic-2026).
+    wrap.appendChild(el('<p class="wz-p wz-capa1" style="font-size:.85em;opacity:.8;margin-top:.75em">'+cs.capa1+'</p>'));
     root.appendChild(wrap);
   }
 
@@ -636,8 +643,8 @@
   // ---------------- Envío ----------------
   function payload(){
     var p={ _subject:"Nueva solicitud de adhesión — "+ (S.data.org||"") +" ("+branch()+") ["+LANG.toUpperCase()+"]", member_type:S.type||"", member_subtype:S.subtype||"", rama:branch(), idioma:LANG, _autoresponse:t('autoresponse') };
-    if(S.data.consent_condiciones){ p.condiciones_url=COND_URL; p.condiciones_version=COND_VER; }
     Object.keys(S.data).forEach(function(k){ var v=S.data[k]; p[k]=Array.isArray(v)?v.join(", "):(v===true?"Sí":v===false?"":v); });
+    if(S.data.consent_condiciones){ p.condiciones_url=COND_URL; p.condiciones_version=COND_VER; p.principios_url=PRINC_URL; p.consent_principios="Sí"; }
     return p;
   }
   function submit(){
