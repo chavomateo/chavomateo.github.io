@@ -17,6 +17,12 @@
   if (!root) return;
 
   // Recepción propia (AWS Madrid, 4-nov-2026): Lambda alianzaia-unete → aviso a info@ + acuse.
+  // Condiciones de adhesión (Legal): la casilla solo aparece si #unete-wizard lleva data-condiciones-url.
+  // Sin texto publicado no se muestra (8-dic-2026, alianza-ceo / Carlos).
+  var WZ = document.getElementById("unete-wizard");
+  var COND_URL = WZ ? (WZ.getAttribute("data-condiciones-url") || "").trim() : "";
+  var COND_VER = WZ ? (WZ.getAttribute("data-condiciones-version") || "").trim() : "";
+  var PRINC_URL = WZ ? (WZ.getAttribute("data-principios-url") || "").trim() : "";
   var ENDPOINT = "https://62hcp7upyhlrywx35cmov5isa40rijtx.lambda-url.eu-south-2.on.aws/";
 
   // ---------------- i18n: detección de idioma ----------------
@@ -42,8 +48,8 @@
       registering:"Registrando tu solicitud…",
       registered:"Solicitud registrada. Te contactaremos muy pronto.",
       send_error:'No hemos podido registrar la solicitud automáticamente. Escríbenos a <a href="mailto:info@alianzaia.org">info@alianzaia.org</a> y la tramitamos.',
-      submit_light:"Unirme a la comunidad",
-      submit_full:"Enviar solicitud de adhesión",
+      submit_light:"Solicita tu adhesión",
+      submit_full:"Solicita tu adhesión",
       back_home:"Volver al inicio",
       grp_ibero:"🌎 Iberoamérica",
       grp_europa:"🇪🇺 Europa",
@@ -67,8 +73,8 @@
       registering:"Registering your application…",
       registered:"Application registered. We’ll be in touch very soon.",
       send_error:'We couldn’t register your application automatically. Please email us at <a href="mailto:info@alianzaia.org">info@alianzaia.org</a> and we’ll handle it.',
-      submit_light:"Join the community",
-      submit_full:"Send membership application",
+      submit_light:"Apply for membership",
+      submit_full:"Apply for membership",
       back_home:"Back to home",
       grp_ibero:"🌎 Ibero-America",
       grp_europa:"🇪🇺 Europe",
@@ -91,14 +97,17 @@
     es: {
       // -------- Perfiles (Paso 0) --------
       PERFILES: [
-        { key:"gobierno", icon:"🏛️", titulo:"Gobiernos y Sector Público", sub:"Ministerios, agencias, ciudades y organismos multilaterales." },
-        { key:"lider_ia", icon:"🌐", titulo:"Líderes Globales de IA", sub:"Big tech, hyperscalers, cómputo, modelos fundacionales y grandes adoptantes." },
-        { key:"ecosistema", icon:"🚀", titulo:"Ecosistemas Locales", sub:"Startups, universidades, asociaciones y más.",
+        { key:"gobierno", icon:"🏛️", titulo:"Gobiernos", sub:"Ministerios, agencias, regiones, ciudades y organismos multilaterales." },
+        { key:"lider_ia", icon:"🌐", titulo:"AI Leaders", sub:"Big tech, hyperscalers, cómputo, modelos fundacionales y grandes adoptantes." },
+        { key:"ecosistema", icon:"🚀", titulo:"Ecosistema de IA", sub:"Startups, instituciones académicas, asociaciones, clusters, aceleradoras, inversores, entidades financieras y corporaciones.",
           subopts:[
-            { key:"startup", label:"Startups y Scaleups de IA" },
-            { key:"universidad", label:"Universidades y Centros de Investigación" },
-            { key:"asociacion", label:"Asociaciones, Clústeres y Cámaras" },
-            { key:"otros", label:"Otros (Inversores/VC, Aceleradoras, Fundaciones)" }
+            { key:"startup", label:"Startups" },
+            { key:"academica", label:"Instituciones académicas e investigadores" },
+            { key:"asociacion", label:"Asociaciones empresariales" },
+            { key:"cluster", label:"Clusters tecnológicos" },
+            { key:"aceleradora", label:"Aceleradoras e incubadoras" },
+            { key:"inversor", label:"Inversores y entidades financieras" },
+            { key:"corporacion", label:"Corporaciones" }
           ] }
       ],
 
@@ -107,9 +116,9 @@
         gobierno:{ t:"Situemos a tu país en el centro de la agenda iberoamericana de IA.", p:"Participa en la gobernanza de la Alianza, accede a benchmarking regional y a propuestas regulatorias equilibradas, y abre un canal directo de colaboración público-privada con los líderes tecnológicos de la Alianza." },
         lider_ia:{ t:"Lidera la agenda de la IA en el mercado iberoamericano de 650M de personas.", p:"Como Partner, gana visibilidad de marca en toda la Alianza, participa en el diseño de estándares y policy, y conecta con gobiernos, talento y el ecosistema de startups de la región." },
         eco_startup:{ t:"Forma parte de la mayor red iberoamericana de IA.", p:"Accede a financiación y grants, a compra pública innovadora y licitaciones, y a visibilidad ante corporates y gobiernos de la región." },
-        eco_universidad:{ t:"Forma parte de la mayor red iberoamericana de IA.", p:"Súmate a la red académica: convocatorias de I+D, formación de talento, eventos y colaboración transnacional." },
+        eco_academica:{ t:"Forma parte de la mayor red iberoamericana de IA.", p:"Súmate a la red académica: convocatorias de I+D, formación de talento, eventos y colaboración transnacional." },
         eco_asociacion:{ t:"Representa a tus asociados en la agenda de la IA entre Iberoamérica y Europa.", p:"Acuerdos marco que benefician a toda tu base, co-organización de eventos, canal de policy colectivo y efecto multiplicador." },
-        eco_otros:{ t:"Forma parte del ecosistema iberoamericano de IA.", p:"Dealflow cualificado, partners para programas, proyectos de impacto y voz en la gobernanza de la Alianza." }
+        eco_aceleradora:{ t:"Forma parte del ecosistema iberoamericano de IA.", p:"Acerca tus startups a los gobiernos y AI Leaders de la red, con encuentros, convocatorias y proyectos de impacto." }
       },
 
       // -------- Paso 1 (captura) --------
@@ -166,10 +175,10 @@
             {n:"propuesta",l:"Cuéntanos sobre tu startup",t:"textarea",req:false,ph:"Máx. 500 car."}
           ]
         },
-        eco_universidad:{
+        eco_academica:{
           paso2:[
             {n:"institucion",l:"Nombre de la institución",t:"text",req:true,ph:"Ej.: Universidad de Chile"},
-            {n:"tipo",l:"Tipo",t:"select",req:true,opts:["Universidad","Centro de investigación","Escuela de negocios","Instituto tecnológico"]},
+            {n:"tipo",l:"Tipo",t:"select",req:true,opts:["Universidad","Centro de investigación","Grupo de investigación / investigador/a","Escuela de negocios","Instituto tecnológico","Academia o sociedad científica"]},
             {n:"web",l:"Web",t:"url",req:true,ph:"https://"},
             {n:"cargo",l:"Cargo del solicitante",t:"text",req:true,ph:"Ej.: Vicerrector de Investigación"}
           ],
@@ -200,10 +209,10 @@
             {n:"propuesta",l:"Descripción / propuesta",t:"textarea",req:false,ph:"Máx. 500 car."}
           ]
         },
-        eco_otros:{
+        eco_aceleradora:{
           paso2:[
             {n:"org",l:"Nombre de la organización",t:"text",req:true,ph:"Ej.: Fondo Andino Ventures"},
-            {n:"tipo_otros",l:"Tipo de organización",t:"select",req:true,opts:["Inversor / VC / Family Office","Aceleradora / Incubadora / Hub","Fundación / ONG","Sociedad civil / Think tank","Otro"]},
+            {n:"tipo_otros",l:"Tipo de organización",t:"select",req:true,opts:["Aceleradora","Incubadora","Hub / venture builder","Programa corporativo de aceleración","Otro"]},
             {n:"web",l:"Web",t:"url",req:true,ph:"https://"},
             {n:"cargo",l:"Cargo del solicitante",t:"text",req:true,ph:"Ej.: Managing Partner / Directora"}
           ],
@@ -223,9 +232,9 @@
           gobierno:"Hemos recibido la solicitud de "+org+". Dada su naturaleza institucional, un responsable de Relaciones Institucionales de la Alianza os contactará para coordinar los siguientes pasos y, si procede, la firma del Memorando de Entendimiento.",
           lider_ia:"Hemos recibido el interés de "+org+". Un responsable de Partnerships de la Alianza se pondrá en contacto para explorar el encaje y compartir el dossier de Founding/Strategic Partners.",
           eco_startup:org+" ya forma parte del ecosistema de la Alianza. Te enviaremos el kit de bienvenida y las oportunidades (financiación, licitaciones, mercado) que mejor encajen con tu perfil.",
-          eco_universidad:org+" se une a la red académica de la Alianza. Te enviaremos el kit de bienvenida y las próximas convocatorias de I+D.",
+          eco_academica:org+" se une a la red académica de la Alianza. Te enviaremos el kit de bienvenida y las próximas convocatorias de I+D.",
           eco_asociacion:"Valoramos enormemente sumar a "+org+" y a su base de asociados. Un responsable de Alianzas te contactará para definir el marco de colaboración.",
-          eco_otros:org+" ya forma parte del ecosistema de la Alianza. Te haremos llegar el kit de bienvenida y las oportunidades que mejor encajen con tu perfil."
+          eco_aceleradora:org+" ya forma parte del ecosistema de la Alianza. Te haremos llegar el kit de bienvenida y las oportunidades que mejor encajen con tu perfil."
         };
       },
 
@@ -236,7 +245,9 @@
         contacto:'Acepto que la Alianza me contacte sobre mi solicitud de adhesión. <a href="privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a>.',
         principios:'Acepto los Principios de la Alianza: una IA ética, inclusiva y competitiva.',
         rgpd:'He leído la <a href="privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a>.',
-        capa1:'Responsable: Alianza Iberoamericana de IA, S.L. Finalidad: tramitar tu solicitud de adhesión. Puedes ejercer tus derechos en <a href="mailto:info@alianzaia.org">info@alianzaia.org</a>. Más información en la <a href="privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a>.',
+        capa1:'Responsable: Alianza Iberoamericana de IA, S.L. Finalidad: gestionar tu solicitud de adhesión y, si se acepta, tu relación con la Alianza; con tu consentimiento, enviarte la newsletter. Base: medidas precontractuales y ejecución de la adhesión; consentimiento para la newsletter. Destinatarios: no cedemos datos salvo obligación legal; usamos proveedores encargados del tratamiento, algunos en EE. UU. con garantías adecuadas. Derechos: acceso, rectificación, supresión y demás en <a href="mailto:info@alianzaia.org">info@alianzaia.org</a>. Más información en la <a href="privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a>.',
+        condiciones:function(u,p){ return 'He leído y acepto las <a href="'+u+'" target="_blank" rel="noopener">Condiciones de Adhesión</a> y comparto los <a href="'+p+'" target="_blank" rel="noopener">Principios de la Alianza</a>. Declaro que tengo facultades para solicitar la adhesión en nombre de mi entidad o, si no las tengo, que la solicito como enlace técnico, sin comprometer a mi institución.'; },
+        logo:'Autorizo a la Alianza a mostrar el nombre y el logotipo de mi entidad como miembro en su web y en sus materiales. Puedo retirar esta autorización en cualquier momento.',
         newsletter:'Quiero recibir la newsletter y comunicaciones de la Alianza.'
       }
     },
@@ -244,23 +255,26 @@
     // ▼▼▼ CMO/Legal: transcreación EN aquí (misma forma que CONTENT.es). ▼▼▼
     en: {
       PERFILES: [
-        { key:"gobierno", icon:"🏛️", titulo:"Governments and Public Sector", sub:"Ministries, agencies, cities and multilateral bodies." },
-        { key:"lider_ia", icon:"🌐", titulo:"Global AI Leaders", sub:"Big tech, hyperscalers, compute, foundation models and large adopters." },
-        { key:"ecosistema", icon:"🚀", titulo:"Local Ecosystems", sub:"Startups, universities, associations and more.",
+        { key:"gobierno", icon:"🏛️", titulo:"Governments", sub:"Ministries, agencies, regions, cities and multilateral bodies." },
+        { key:"lider_ia", icon:"🌐", titulo:"AI Leaders", sub:"Big tech, hyperscalers, compute, foundation models and large adopters." },
+        { key:"ecosistema", icon:"🚀", titulo:"AI Ecosystem", sub:"Startups, academic institutions, associations, clusters, accelerators, investors, financial institutions and corporations.",
           subopts:[
-            { key:"startup", label:"AI Startups and Scaleups" },
-            { key:"universidad", label:"Universities and Research Centres" },
-            { key:"asociacion", label:"Associations, Clusters and Chambers" },
-            { key:"otros", label:"Others (Investors/VCs, Accelerators, Foundations)" }
+            { key:"startup", label:"Startups" },
+            { key:"academica", label:"Academic institutions and researchers" },
+            { key:"asociacion", label:"Business associations" },
+            { key:"cluster", label:"Technology clusters" },
+            { key:"aceleradora", label:"Accelerators and incubators" },
+            { key:"inversor", label:"Investors and financial institutions" },
+            { key:"corporacion", label:"Corporations" }
           ] }
       ],
       VALOR: {
         gobierno:{ t:"Put your country at the centre of the AI agenda between Ibero-America and Europe.", p:"Take part in the Alliance’s governance, access regional benchmarking and balanced regulatory proposals, and open a direct channel for public-private collaboration with the Alliance’s technology leaders." },
         lider_ia:{ t:"Lead the AI agenda across Ibero-America and Europe.", p:"As a Partner, gain brand visibility across the Alliance, help shape standards and policy, and connect with governments, talent and the startup ecosystems on both sides of the Atlantic." },
         eco_startup:{ t:"Join the AI network that bridges Ibero-America and Europe.", p:"Access funding and grants, innovative public procurement and tenders, and visibility before corporates and governments." },
-        eco_universidad:{ t:"Join the AI network that bridges Ibero-America and Europe.", p:"Join the academic network: R&D calls, talent development, events and cross-border collaboration." },
+        eco_academica:{ t:"Join the AI network that bridges Ibero-America and Europe.", p:"Join the academic network: R&D calls, talent development, events and cross-border collaboration." },
         eco_asociacion:{ t:"Represent your members in the AI agenda between Ibero-America and Europe.", p:"Framework agreements that benefit all your members, co-organised events, a collective policy voice and a multiplier effect." },
-        eco_otros:{ t:"Join the AI ecosystem that bridges Ibero-America and Europe.", p:"Qualified dealflow, partners for programmes, impact projects and a voice in the Alliance’s governance." }
+        eco_aceleradora:{ t:"Join the AI ecosystem that bridges Ibero-America and Europe.", p:"Bring your startups closer to the network’s governments and AI Leaders, with events, calls and impact projects." }
       },
       CAPTURA: [
         {n:"nombre",l:"Full name",t:"text",req:true,ph:"E.g.: Maria Fernandes",help:"Contact person for this application."},
@@ -313,10 +327,10 @@
             {n:"propuesta",l:"Tell us about your startup",t:"textarea",req:false,ph:"Max. 500 characters."}
           ]
         },
-        eco_universidad:{
+        eco_academica:{
           paso2:[
             {n:"institucion",l:"Name of the institution",t:"text",req:true,ph:"E.g.: University of Lisbon"},
-            {n:"tipo",l:"Type",t:"select",req:true,opts:["University","Research centre","Business school","Technology institute"]},
+            {n:"tipo",l:"Type",t:"select",req:true,opts:["University","Research centre","Research group / researcher","Business school","Institute of technology","Academy or learned society"]},
             {n:"web",l:"Website",t:"url",req:true,ph:"https://"},
             {n:"cargo",l:"Applicant’s position",t:"text",req:true,ph:"E.g.: Vice-Rector for Research"}
           ],
@@ -347,10 +361,10 @@
             {n:"propuesta",l:"Description / proposal",t:"textarea",req:false,ph:"Max. 500 characters."}
           ]
         },
-        eco_otros:{
+        eco_aceleradora:{
           paso2:[
             {n:"org",l:"Name of the organisation",t:"text",req:true,ph:"E.g.: Andean Ventures Fund"},
-            {n:"tipo_otros",l:"Type of organisation",t:"select",req:true,opts:["Investor / VC / Family Office","Accelerator / Incubator / Hub","Foundation / NGO","Civil society / Think tank","Other"]},
+            {n:"tipo_otros",l:"Type of organisation",t:"select",req:true,opts:["Accelerator","Incubator","Hub / venture builder","Corporate acceleration programme","Other"]},
             {n:"web",l:"Website",t:"url",req:true,ph:"https://"},
             {n:"cargo",l:"Applicant’s position",t:"text",req:true,ph:"E.g.: Managing Partner / Director"}
           ],
@@ -366,9 +380,9 @@
           gobierno:"We have received the application from "+org+". Given its institutional nature, a member of the Alliance’s Institutional Relations team will contact you to coordinate the next steps and, where appropriate, the signing of the Memorandum of Understanding.",
           lider_ia:"We have received the interest of "+org+". A member of the Alliance’s Partnerships team will contact you to explore the fit and share the Founding/Strategic Partners dossier.",
           eco_startup:org+" is now part of the Alliance ecosystem. We will send you the welcome kit and the opportunities (funding, tenders, markets) that best match your profile.",
-          eco_universidad:org+" joins the Alliance’s academic network. We will send you the welcome kit and upcoming R&D calls.",
+          eco_academica:org+" joins the Alliance’s academic network. We will send you the welcome kit and upcoming R&D calls.",
           eco_asociacion:"We are delighted to welcome "+org+" and its members. A member of the Alliances team will contact you to agree the framework for collaboration.",
-          eco_otros:org+" is now part of the Alliance ecosystem. We will send you the welcome kit and the opportunities that best match your profile."
+          eco_aceleradora:org+" is now part of the Alliance ecosystem. We will send you the welcome kit and the opportunities that best match your profile."
         };
       },
       CONSENT: {
@@ -377,12 +391,30 @@
         contacto:'I agree that the Alliance may contact me about my membership application. <a href="privacidad.html" target="_blank" rel="noopener">Privacy Policy</a>.',
         principios:'I accept the Alliance’s Principles: ethical, inclusive and competitive AI.',
         rgpd:'I have read the <a href="privacidad.html" target="_blank" rel="noopener">Privacy Policy</a>.',
-        capa1:'Controller: Alianza Iberoamericana de IA, S.L. Purpose: to process your membership application. You can exercise your rights at <a href="mailto:info@alianzaia.org">info@alianzaia.org</a>. More information in the <a href="privacidad.html" target="_blank" rel="noopener">Privacy Policy</a>.',
+        capa1:'Controller: Alianza Iberoamericana de IA, S.L. Purpose: to manage your membership application and, if accepted, your relationship with the Alliance; with your consent, to send you the newsletter. Legal basis: pre-contractual measures and performance of the membership; consent for the newsletter. Recipients: we do not disclose data unless legally required; we use service providers acting as processors, some in the USA with appropriate safeguards. Rights: access, rectification, erasure and others at <a href="mailto:info@alianzaia.org">info@alianzaia.org</a>. More information in the <a href="privacidad.html" target="_blank" rel="noopener">Privacy Policy</a>.',
+        condiciones:function(u,p){ return 'I have read and accept the <a href="'+u+'" target="_blank" rel="noopener">Membership Terms</a> and share the <a href="'+p+'" target="_blank" rel="noopener">Principles of the Alliance</a>. I declare that I am authorised to apply for membership on behalf of my entity or, if not, that I am applying as a technical liaison, without committing my institution.'; },
+        logo:'I authorise the Alliance to display my entity’s name and logo as a member on its website and in its materials. I can withdraw this authorisation at any time.',
         newsletter:'I would like to receive the Alliance’s newsletter and communications.'
       }
     }
     // ▲▲▲ Hasta rellenarlo, el EN usa el contenido ES (fallback por sección). ▲▲▲
   };
+  // Clusters tecnológicos: mismo esquema, propuesta y agradecimiento que las asociaciones empresariales.
+  ["es","en"].forEach(function(l){ var c=CONTENT[l]; if(!c) return;
+    if(c.VALOR&&c.VALOR.eco_asociacion) c.VALOR.eco_cluster=c.VALOR.eco_asociacion;
+    if(c.SCHEMA&&c.SCHEMA.eco_asociacion) c.SCHEMA.eco_cluster=c.SCHEMA.eco_asociacion;
+    // Inversores: mismo esquema que aceleradoras, con su propio tipo de organización.
+    if(c.SCHEMA&&c.SCHEMA.eco_aceleradora){ var en=(l==="en");
+      c.SCHEMA.eco_inversor={ paso2:c.SCHEMA.eco_aceleradora.paso2.map(function(f){ return f.n!=="tipo_otros"?f:Object.assign({},f,{opts:en?["Venture capital","Business angel / angel network","Family office","Corporate venture capital","Public investment fund","Bank or financial institution","Other"]:["Capital riesgo (VC)","Business angel / red de business angels","Family office","Corporate venture capital","Fondo público de inversión","Banco o entidad financiera","Otro"]}); }),
+        paso3:c.SCHEMA.eco_aceleradora.paso3 };
+      // Corporaciones (Carlos 8-dic 11:19): mismo esquema, con su tipo de organización y lo que buscan.
+      c.SCHEMA.eco_corporacion={ paso2:c.SCHEMA.eco_aceleradora.paso2.map(function(f){ if(f.n==="tipo_otros") return Object.assign({},f,{opts:en?["Large company","Multinational group","Listed company","Public company","Other"]:["Gran empresa","Grupo multinacional","Empresa cotizada","Empresa pública","Otra"]}); if(f.n==="org") return Object.assign({},f,{ph:en?"E.g.: Grupo Andino":"Ej.: Grupo Andino"}); if(f.n==="cargo") return Object.assign({},f,{ph:en?"E.g.: Chief Innovation Officer":"Ej.: Director/a de Innovación"}); return f; }),
+        paso3:c.SCHEMA.eco_aceleradora.paso3.map(function(f){ return f.n!=="busca"?f:Object.assign({},f,{opts:en?["Open innovation with startups","Partners for AI projects","Public-private projects","Policy / advocacy","Visibility","Community"]:["Innovación abierta con startups","Partners para proyectos de IA","Proyectos público-privados","Policy / incidencia","Visibilidad","Comunidad"]}); }) };
+      if(c.VALOR) c.VALOR.eco_corporacion=en?{ t:"Join the AI ecosystem that bridges Ibero-America and Europe.", p:"Connect with AI startups, governments and AI Leaders from both shores and take part in public-private projects." }:{ t:"Forma parte del ecosistema iberoamericano de IA.", p:"Conecta con startups de IA, gobiernos y AI Leaders de las dos orillas y participa en proyectos público-privados." };
+      if(c.VALOR) c.VALOR.eco_inversor=en?{ t:"Join the AI ecosystem that bridges Ibero-America and Europe.", p:"Access dealflow of AI startups from both shores and connect with the network’s governments and AI Leaders." }:{ t:"Forma parte del ecosistema iberoamericano de IA.", p:"Accede al dealflow de startups de IA de las dos orillas y conecta con los gobiernos y AI Leaders de la red." };
+    }
+    if(c.GRACIAS){ var g=c.GRACIAS; c.GRACIAS=function(org){ var m=g(org); m.eco_cluster=m.eco_asociacion; m.eco_inversor=m.eco_aceleradora; m.eco_corporacion=m.eco_aceleradora; return m; }; }
+  });
   function C(k){ return (CONTENT[LANG] && CONTENT[LANG][k] != null) ? CONTENT[LANG][k] : CONTENT.es[k]; }
 
   // Países — alcance Iberoamérica + Europa (nombres propios; compartidos ES/EN).
@@ -412,7 +444,7 @@
     var nom = (S.data.nombre || "").split(" ")[0] || "";
     var org = S.data.org || S.data.org_oficial || S.data.empresa || S.data.startup || S.data.institucion || t('org_default');
     var m = C('GRACIAS')(org);
-    return t('gracias_prefix')+nom+". "+(m[branch()]||m.eco_otros);
+    return t('gracias_prefix')+nom+". "+(m[branch()]||m.eco_aceleradora);
   }
 
   // ---------------- Utilidades de render ----------------
@@ -589,14 +621,22 @@
     var box=wrap.querySelector(".wz-fields");
     box.appendChild(el(fieldHTML({n:"telefono",l:cs.tel_l,t:"tel",req:false,ph:cs.tel_ph,help:cs.tel_help})));
     box.appendChild(el(fieldHTML({n:"como_conociste",l:cs.como_l,t:"select",req:false,opts:cs.como_opts})));
-    box.appendChild(el('<div class="wz-field"><label class="wz-opt wz-consent"><input type="checkbox" name="consent_principios" required'+(S.data.consent_principios?" checked":"")+'> <span>'+cs.principios+'<span class="wz-req"> *</span></span></label></div>'));
+    if(COND_URL){
+      box.appendChild(el('<div class="wz-field"><label class="wz-opt wz-consent"><input type="checkbox" name="consent_condiciones" required'+(S.data.consent_condiciones?" checked":"")+'> <span>'+cs.condiciones(esc(COND_URL),esc(PRINC_URL||"principios.html"))+'<span class="wz-req"> *</span></span></label></div>'));
+    } else {
+      box.appendChild(el('<div class="wz-field"><label class="wz-opt wz-consent"><input type="checkbox" name="consent_principios" required'+(S.data.consent_principios?" checked":"")+'> <span>'+cs.principios+'<span class="wz-req"> *</span></span></label></div>'));
+    }
     box.appendChild(el('<div class="wz-field"><label class="wz-opt wz-consent"><input type="checkbox" name="consent_rgpd" required'+(S.data.consent_rgpd?" checked":"")+'> <span>'+cs.rgpd+'<span class="wz-req"> *</span></span></label></div>'));
+    if(COND_URL){
+      box.appendChild(el('<div class="wz-field"><label class="wz-opt wz-consent"><input type="checkbox" name="opt_logo"'+(S.data.opt_logo?" checked":"")+'> <span>'+cs.logo+'</span></label></div>'));
+    }
     box.appendChild(el('<div class="wz-field"><label class="wz-opt wz-consent"><input type="checkbox" name="opt_newsletter"'+(S.data.opt_newsletter?" checked":"")+'> <span>'+cs.newsletter+'</span></label></div>'));
-    box.appendChild(el('<p class="wz-p wz-capa1" style="font-size:.85em;opacity:.8;margin-top:.5em">'+cs.capa1+'</p>'));
     var lbl = ligera ? t('submit_light') : t('submit_full');
     navBtns(wrap.querySelector(".wz-nav"), 3, function(scope){
       if(validate(scope)){ collect(scope); submit(); }
     }, lbl);
+    // Información básica de protección de datos, debajo del botón (Legal, 8-dic-2026).
+    wrap.appendChild(el('<p class="wz-p wz-capa1" style="font-size:.85em;opacity:.8;margin-top:.75em">'+cs.capa1+'</p>'));
     root.appendChild(wrap);
   }
 
@@ -617,6 +657,7 @@
   function payload(){
     var p={ _subject:"Nueva solicitud de adhesión — "+ (S.data.org||"") +" ("+branch()+") ["+LANG.toUpperCase()+"]", member_type:S.type||"", member_subtype:S.subtype||"", rama:branch(), idioma:LANG, _autoresponse:t('autoresponse') };
     Object.keys(S.data).forEach(function(k){ var v=S.data[k]; p[k]=Array.isArray(v)?v.join(", "):(v===true?"Sí":v===false?"":v); });
+    if(S.data.consent_condiciones){ p.condiciones_url=COND_URL; p.condiciones_version=COND_VER; p.principios_url=PRINC_URL; p.consent_principios="Sí"; }
     return p;
   }
   function submit(){
@@ -639,8 +680,9 @@
   // Preselección de perfil vía hash (#unete-gobierno, etc.) — opcional
   function preselect(){
     var h=(location.hash||"").replace("#","");
-    var map={ "unete-gobierno":["gobierno",null], "unete-lider":["lider_ia",null], "unete-startup":["ecosistema","startup"], "unete-universidad":["ecosistema","universidad"], "unete-asociacion":["ecosistema","asociacion"], "unete-inversor":["ecosistema","otros"] };
-    if(map[h]){ S.type=map[h][0]; S.subtype=map[h][1]; S.step=1; }
+    var map={ "unete-gobierno":["gobierno",null], "unete-lider":["lider_ia",null], "unete-ecosistema":["ecosistema",null], "unete-startup":["ecosistema","startup"], "unete-academica":["ecosistema","academica"], "unete-universidad":["ecosistema","academica"], "unete-asociacion":["ecosistema","asociacion"], "unete-cluster":["ecosistema","cluster"], "unete-aceleradora":["ecosistema","aceleradora"], "unete-inversor":["ecosistema","inversor"], "unete-corporacion":["ecosistema","corporacion"] };
+    // Con el perfil completo salta al paso 1; si falta el subtipo del ecosistema, se queda en el paso 0 para elegirlo.
+    if(map[h]){ S.type=map[h][0]; S.subtype=map[h][1]; S.step=(S.type==="ecosistema"&&!S.subtype)?0:1; }
   }
 
   preselect();

@@ -41,7 +41,7 @@ const T = {
     more: 'Leer más →', all: 'Ver toda la actualidad', back: '← Toda la actualidad', sources: 'Fuentes', menu: 'Abrir menú',
     langLabel: 'Idioma', brandLabel: 'Alianza IA — Alianza Iberoamericana de IA', brandWord: 'Alianza', brandRing: 'IA',
     nav: [['', 'Inicio'], ['#quienes', 'Quiénes somos'], ['#reto', 'El reto'], ['#modelo', 'El modelo'], ['#proyectos', 'Proyectos']],
-    join: 'Únete a la Alianza',
+    join: 'Solicita tu adhesión',
     footer: { tag: 'Una IA útil, confiable y competitiva para Iberoamérica y Europa.', h1: 'La Alianza', h2: 'Participa', h3: 'Contacto',
       collab: 'Formas de colaborar', legal: [['privacidad.html', 'Privacidad'], ['cookies.html', 'Cookies'], ['condiciones.html', 'Condiciones']],
       copy: '© 2026 Alianza Iberoamericana de IA (AI Alliance) · Corporación XV. Todos los derechos reservados.',
@@ -54,7 +54,7 @@ const T = {
     more: 'Read more →', all: 'See all news', back: '← All news', sources: 'Sources', menu: 'Open menu',
     langLabel: 'Language', brandLabel: 'AI Alliance — The AI bridge between Ibero-America and Europe', brandWord: 'AI Alliance', brandRing: '',
     nav: [['', 'Home'], ['#quienes', 'Who we are'], ['#reto', 'The challenge'], ['#modelo', 'The model'], ['#proyectos', 'Projects']],
-    join: 'Join the Alliance',
+    join: 'Apply for membership',
     footer: { tag: 'Useful, trustworthy and competitive AI for Ibero-America and Europe.', h1: 'The Alliance', h2: 'Get involved', h3: 'Contact',
       collab: 'Ways to collaborate', legal: [['privacidad.html', 'Privacy'], ['cookies.html', 'Cookies'], ['condiciones.html', 'Terms']],
       copy: '© 2026 Ibero-American AI Alliance (AI Alliance) · Corporación XV. All rights reserved.',
@@ -136,7 +136,7 @@ ${t.nav.slice(1).map(([h, l]) => `        <a href="${H}${h}">${l}</a>`).join('\n
         <h4>${t.footer.h2}</h4>
         <a href="${H}#unete">${t.join}</a>
         <a href="${H}#tu-lugar">${t.footer.collab}</a>
-        <a href="mailto:info@alianzaia.org">Global AI Leaders</a>
+        <a href="mailto:info@alianzaia.org">AI Leaders</a>
       </div>
       <div class="footer-col">
         <h4>${t.footer.h3}</h4>
