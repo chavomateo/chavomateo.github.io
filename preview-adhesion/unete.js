@@ -100,13 +100,14 @@
       PERFILES: [
         { key:"gobierno", icon:"🏛️", titulo:"Gobiernos", sub:"Ministerios, agencias, regiones, ciudades y organismos multilaterales." },
         { key:"lider_ia", icon:"🌐", titulo:"AI Leaders", sub:"Big tech, hyperscalers, cómputo, modelos fundacionales y grandes adoptantes." },
-        { key:"ecosistema", icon:"🚀", titulo:"Ecosistema de IA", sub:"Startups, instituciones académicas, asociaciones, clusters y aceleradoras.",
+        { key:"ecosistema", icon:"🚀", titulo:"Ecosistema de IA", sub:"Startups, instituciones académicas, asociaciones, clusters, aceleradoras e inversores.",
           subopts:[
             { key:"startup", label:"Startups" },
             { key:"academica", label:"Instituciones académicas e investigadores" },
             { key:"asociacion", label:"Asociaciones empresariales" },
             { key:"cluster", label:"Clusters tecnológicos" },
-            { key:"aceleradora", label:"Aceleradoras e incubadoras" }
+            { key:"aceleradora", label:"Aceleradoras e incubadoras" },
+            { key:"inversor", label:"Inversores" }
           ] }
       ],
 
@@ -256,13 +257,14 @@
       PERFILES: [
         { key:"gobierno", icon:"🏛️", titulo:"Governments", sub:"Ministries, agencies, regions, cities and multilateral bodies." },
         { key:"lider_ia", icon:"🌐", titulo:"AI Leaders", sub:"Big tech, hyperscalers, compute, foundation models and large adopters." },
-        { key:"ecosistema", icon:"🚀", titulo:"AI Ecosystem", sub:"Startups, academic institutions, associations, clusters and accelerators.",
+        { key:"ecosistema", icon:"🚀", titulo:"AI Ecosystem", sub:"Startups, academic institutions, associations, clusters, accelerators and investors.",
           subopts:[
             { key:"startup", label:"Startups" },
             { key:"academica", label:"Academic institutions and researchers" },
             { key:"asociacion", label:"Business associations" },
             { key:"cluster", label:"Technology clusters" },
-            { key:"aceleradora", label:"Accelerators and incubators" }
+            { key:"aceleradora", label:"Accelerators and incubators" },
+            { key:"inversor", label:"Investors" }
           ] }
       ],
       VALOR: {
@@ -400,7 +402,13 @@
   ["es","en"].forEach(function(l){ var c=CONTENT[l]; if(!c) return;
     if(c.VALOR&&c.VALOR.eco_asociacion) c.VALOR.eco_cluster=c.VALOR.eco_asociacion;
     if(c.SCHEMA&&c.SCHEMA.eco_asociacion) c.SCHEMA.eco_cluster=c.SCHEMA.eco_asociacion;
-    if(c.GRACIAS){ var g=c.GRACIAS; c.GRACIAS=function(org){ var m=g(org); m.eco_cluster=m.eco_asociacion; return m; }; }
+    // Inversores: mismo esquema que aceleradoras, con su propio tipo de organización.
+    if(c.SCHEMA&&c.SCHEMA.eco_aceleradora){ var en=(l==="en");
+      c.SCHEMA.eco_inversor={ paso2:c.SCHEMA.eco_aceleradora.paso2.map(function(f){ return f.n!=="tipo_otros"?f:Object.assign({},f,{opts:en?["Venture capital","Business angel / angel network","Family office","Corporate venture capital","Public investment fund","Other"]:["Capital riesgo (VC)","Business angel / red de business angels","Family office","Corporate venture capital","Fondo público de inversión","Otro"]}); }),
+        paso3:c.SCHEMA.eco_aceleradora.paso3 };
+      if(c.VALOR) c.VALOR.eco_inversor=en?{ t:"Join the AI ecosystem that bridges Ibero-America and Europe.", p:"Access dealflow of AI startups from both shores and connect with the network’s governments and AI Leaders." }:{ t:"Forma parte del ecosistema iberoamericano de IA.", p:"Accede al dealflow de startups de IA de las dos orillas y conecta con los gobiernos y AI Leaders de la red." };
+    }
+    if(c.GRACIAS){ var g=c.GRACIAS; c.GRACIAS=function(org){ var m=g(org); m.eco_cluster=m.eco_asociacion; m.eco_inversor=m.eco_aceleradora; return m; }; }
   });
   function C(k){ return (CONTENT[LANG] && CONTENT[LANG][k] != null) ? CONTENT[LANG][k] : CONTENT.es[k]; }
 
@@ -667,7 +675,7 @@
   // Preselección de perfil vía hash (#unete-gobierno, etc.) — opcional
   function preselect(){
     var h=(location.hash||"").replace("#","");
-    var map={ "unete-gobierno":["gobierno",null], "unete-lider":["lider_ia",null], "unete-ecosistema":["ecosistema",null], "unete-startup":["ecosistema","startup"], "unete-academica":["ecosistema","academica"], "unete-universidad":["ecosistema","academica"], "unete-asociacion":["ecosistema","asociacion"], "unete-cluster":["ecosistema","cluster"], "unete-aceleradora":["ecosistema","aceleradora"], "unete-inversor":["ecosistema",null] };
+    var map={ "unete-gobierno":["gobierno",null], "unete-lider":["lider_ia",null], "unete-ecosistema":["ecosistema",null], "unete-startup":["ecosistema","startup"], "unete-academica":["ecosistema","academica"], "unete-universidad":["ecosistema","academica"], "unete-asociacion":["ecosistema","asociacion"], "unete-cluster":["ecosistema","cluster"], "unete-aceleradora":["ecosistema","aceleradora"], "unete-inversor":["ecosistema","inversor"] };
     // Con el perfil completo salta al paso 1; si falta el subtipo del ecosistema, se queda en el paso 0 para elegirlo.
     if(map[h]){ S.type=map[h][0]; S.subtype=map[h][1]; S.step=(S.type==="ecosistema"&&!S.subtype)?0:1; }
   }
