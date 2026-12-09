@@ -136,12 +136,12 @@ ${t.nav.slice(1).map(([h, l]) => `        <a href="${H}${h}">${l}</a>`).join('\n
         <h4>${t.footer.h2}</h4>
         <a href="${H}#unete">${t.join}</a>
         <a href="${H}#tu-lugar">${t.footer.collab}</a>
-        <a href="mailto:info@alianzaia.org">AI Leaders</a>
+        <a href="${H}#modelo">AI Leaders</a>
       </div>
       <div class="footer-col">
         <h4>${t.footer.h3}</h4>
         <a href="mailto:info@alianzaia.org">info@alianzaia.org</a>
-        <a href="${H}#inicio">Corporación XV</a>
+        <span class="footer-txt">Corporación XV</span>
       </div>
     </div>
     <div class="wrap footer-bottom">

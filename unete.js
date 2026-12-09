@@ -113,12 +113,12 @@
 
       // -------- Propuesta de valor por rama --------
       VALOR: {
-        gobierno:{ t:"Situemos a tu país en el centro de la agenda iberoamericana de IA.", p:"Participa en la gobernanza de la Alianza, accede a benchmarking regional y a propuestas regulatorias equilibradas, y abre un canal directo de colaboración público-privada con los líderes tecnológicos de la Alianza." },
-        lider_ia:{ t:"Lidera la agenda de la IA en el mercado iberoamericano de 650M de personas.", p:"Como Partner, gana visibilidad de marca en toda la Alianza, participa en el diseño de estándares y policy, y conecta con gobiernos, talento y el ecosistema de startups de la región." },
-        eco_startup:{ t:"Forma parte de la mayor red iberoamericana de IA.", p:"Accede a financiación y grants, a compra pública innovadora y licitaciones, y a visibilidad ante corporates y gobiernos de la región." },
-        eco_academica:{ t:"Forma parte de la mayor red iberoamericana de IA.", p:"Súmate a la red académica: convocatorias de I+D, formación de talento, eventos y colaboración transnacional." },
+        gobierno:{ t:"Situemos a tu país en el centro de la agenda de la IA entre Iberoamérica y Europa.", p:"Abre un canal directo de colaboración público-privada con los líderes tecnológicos de la Alianza. Te contactaremos para explicarte las oportunidades." },
+        lider_ia:{ t:"Lidera la agenda de la IA entre Iberoamérica y Europa.", p:"Como Partner, gana visibilidad de marca en toda la Alianza, participa en el diseño de estándares y policy, y conecta con gobiernos, talento y el ecosistema de startups de la región." },
+        eco_startup:{ t:"Forma parte de la red de IA que une Iberoamérica y Europa.", p:"Accede a financiación y grants, a compra pública innovadora y licitaciones, y a visibilidad ante corporates y gobiernos de la región." },
+        eco_academica:{ t:"Forma parte de la red de IA que une Iberoamérica y Europa.", p:"Súmate a la red académica: formación de talento, eventos y colaboración transnacional." },
         eco_asociacion:{ t:"Representa a tus asociados en la agenda de la IA entre Iberoamérica y Europa.", p:"Acuerdos marco que benefician a toda tu base, co-organización de eventos, canal de policy colectivo y efecto multiplicador." },
-        eco_aceleradora:{ t:"Forma parte del ecosistema iberoamericano de IA.", p:"Acerca tus startups a los gobiernos y AI Leaders de la red, con encuentros, convocatorias y proyectos de impacto." }
+        eco_aceleradora:{ t:"Forma parte del ecosistema de IA que une Iberoamérica y Europa.", p:"Acerca tus startups a los gobiernos y AI Leaders de la red, con encuentros, convocatorias y proyectos de impacto." }
       },
 
       // -------- Paso 1 (captura) --------
@@ -230,11 +230,11 @@
       GRACIAS: function(org){
         return {
           gobierno:"Hemos recibido la solicitud de "+org+". Dada su naturaleza institucional, un responsable de Relaciones Institucionales de la Alianza os contactará para coordinar los siguientes pasos y, si procede, la firma del Memorando de Entendimiento.",
-          lider_ia:"Hemos recibido el interés de "+org+". Un responsable de Partnerships de la Alianza se pondrá en contacto para explorar el encaje y compartir el dossier de Founding/Strategic Partners.",
-          eco_startup:org+" ya forma parte del ecosistema de la Alianza. Te enviaremos el kit de bienvenida y las oportunidades (financiación, licitaciones, mercado) que mejor encajen con tu perfil.",
-          eco_academica:org+" se une a la red académica de la Alianza. Te enviaremos el kit de bienvenida y las próximas convocatorias de I+D.",
+          lider_ia:"Hemos recibido el interés de "+org+". Un responsable de Partnerships de la Alianza se pondrá en contacto para explorar el encaje y explicarte las oportunidades.",
+          eco_startup:org+" ya forma parte del ecosistema de la Alianza. Te contactaremos para explicarte las oportunidades.",
+          eco_academica:org+" se une a la red académica de la Alianza. Te contactaremos para explicarte las oportunidades.",
           eco_asociacion:"Valoramos enormemente sumar a "+org+" y a su base de asociados. Un responsable de Alianzas te contactará para definir el marco de colaboración.",
-          eco_aceleradora:org+" ya forma parte del ecosistema de la Alianza. Te haremos llegar el kit de bienvenida y las oportunidades que mejor encajen con tu perfil."
+          eco_aceleradora:org+" ya forma parte del ecosistema de la Alianza. Te contactaremos para explicarte las oportunidades."
         };
       },
 
@@ -269,10 +269,10 @@
           ] }
       ],
       VALOR: {
-        gobierno:{ t:"Put your country at the centre of the AI agenda between Ibero-America and Europe.", p:"Take part in the Alliance’s governance, access regional benchmarking and balanced regulatory proposals, and open a direct channel for public-private collaboration with the Alliance’s technology leaders." },
+        gobierno:{ t:"Put your country at the centre of the AI agenda between Ibero-America and Europe.", p:"Open a direct channel for public-private collaboration with the Alliance’s technology leaders. We will contact you to explain the opportunities." },
         lider_ia:{ t:"Lead the AI agenda across Ibero-America and Europe.", p:"As a Partner, gain brand visibility across the Alliance, help shape standards and policy, and connect with governments, talent and the startup ecosystems on both sides of the Atlantic." },
         eco_startup:{ t:"Join the AI network that bridges Ibero-America and Europe.", p:"Access funding and grants, innovative public procurement and tenders, and visibility before corporates and governments." },
-        eco_academica:{ t:"Join the AI network that bridges Ibero-America and Europe.", p:"Join the academic network: R&D calls, talent development, events and cross-border collaboration." },
+        eco_academica:{ t:"Join the AI network that bridges Ibero-America and Europe.", p:"Join the academic network: talent development, events and cross-border collaboration." },
         eco_asociacion:{ t:"Represent your members in the AI agenda between Ibero-America and Europe.", p:"Framework agreements that benefit all your members, co-organised events, a collective policy voice and a multiplier effect." },
         eco_aceleradora:{ t:"Join the AI ecosystem that bridges Ibero-America and Europe.", p:"Bring your startups closer to the network’s governments and AI Leaders, with events, calls and impact projects." }
       },
@@ -378,11 +378,11 @@
       GRACIAS: function(org){
         return {
           gobierno:"We have received the application from "+org+". Given its institutional nature, a member of the Alliance’s Institutional Relations team will contact you to coordinate the next steps and, where appropriate, the signing of the Memorandum of Understanding.",
-          lider_ia:"We have received the interest of "+org+". A member of the Alliance’s Partnerships team will contact you to explore the fit and share the Founding/Strategic Partners dossier.",
-          eco_startup:org+" is now part of the Alliance ecosystem. We will send you the welcome kit and the opportunities (funding, tenders, markets) that best match your profile.",
-          eco_academica:org+" joins the Alliance’s academic network. We will send you the welcome kit and upcoming R&D calls.",
+          lider_ia:"We have received the interest of "+org+". A member of the Alliance’s Partnerships team will contact you to explore the fit and explain the opportunities.",
+          eco_startup:org+" is now part of the Alliance ecosystem. We will contact you to explain the opportunities.",
+          eco_academica:org+" joins the Alliance’s academic network. We will contact you to explain the opportunities.",
           eco_asociacion:"We are delighted to welcome "+org+" and its members. A member of the Alliances team will contact you to agree the framework for collaboration.",
-          eco_aceleradora:org+" is now part of the Alliance ecosystem. We will send you the welcome kit and the opportunities that best match your profile."
+          eco_aceleradora:org+" is now part of the Alliance ecosystem. We will contact you to explain the opportunities."
         };
       },
       CONSENT: {

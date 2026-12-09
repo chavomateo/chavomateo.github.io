@@ -116,7 +116,11 @@
         ],
         "fuentes": [
           {
-            "texto": "«Declaración de la Cumbre de Madrid» · SEGIB (oficial) · 5-nov-2026 (PDF)",
+            "texto": "«Declaración de la Reunión Ministerial de Transformación Digital e IA» (Declaración de Madrid, de la que procede la cita) · Ministerio para la Transformación Digital y de la Función Pública (oficial) · 3-nov-2026 (PDF)",
+            "url": "https://digital.gob.es/content/dam/portal-mtdfp/comunicacion/comunicacion_ministro/2026/11/03-11-2026/Declaraci%C3%B3n%20de%20la%20Reuni%C3%B3n%20Ministerial%20de%20Transformaci%C3%B3n%20Digital%20e%20IA.pdf"
+          },
+          {
+            "texto": "«Declaración de la Cumbre de Madrid» (declaración final de la XXX Cumbre, distinta de la ministerial) · SEGIB (oficial) · 5-nov-2026 (PDF)",
             "url": "https://segib.org/wp-content/uploads/2026/11/Declaracion_de_la_Cumbre_de_Madrid-2026.pdf"
           },
           {
@@ -151,7 +155,11 @@
         ],
         "fuentes": [
           {
-            "texto": "«Declaración de la Cumbre de Madrid» · SEGIB (official) · 5 Nov 2026 (PDF, in Spanish)",
+            "texto": "«Declaración de la Reunión Ministerial de Transformación Digital e IA» (the Madrid Declaration quoted here) · Spanish Ministry for Digital Transformation and the Civil Service (official) · 3 Nov 2026 (PDF, in Spanish)",
+            "url": "https://digital.gob.es/content/dam/portal-mtdfp/comunicacion/comunicacion_ministro/2026/11/03-11-2026/Declaraci%C3%B3n%20de%20la%20Reuni%C3%B3n%20Ministerial%20de%20Transformaci%C3%B3n%20Digital%20e%20IA.pdf"
+          },
+          {
+            "texto": "«Declaración de la Cumbre de Madrid» (final declaration of the 30th Summit, separate from the ministerial one) · SEGIB (official) · 5 Nov 2026 (PDF, in Spanish)",
             "url": "https://segib.org/wp-content/uploads/2026/11/Declaracion_de_la_Cumbre_de_Madrid-2026.pdf"
           },
           {
