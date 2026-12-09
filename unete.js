@@ -113,7 +113,7 @@
 
       // -------- Propuesta de valor por rama --------
       VALOR: {
-        gobierno:{ t:"Situemos a tu país en el centro de la agenda de la IA entre Iberoamérica y Europa.", p:"Abre un canal directo de colaboración público-privada con los líderes tecnológicos de la Alianza. Te contactaremos para explicarte las oportunidades." },
+        gobierno:{ t:"Situemos a tu país en el centro de la agenda de la IA entre Iberoamérica y Europa.", p:"Colabora con la Alianza en proyectos y en la agenda de IA, y abre un canal directo de colaboración público-privada con los líderes tecnológicos de la Alianza. Te contactaremos para explicarte las oportunidades. La Alianza Iberoamericana de IA (AI Alliance) es una iniciativa público-privada de Alianza Iberoamericana de IA, S.L., independiente de la Alianza intergubernamental aprobada en la XXX Cumbre Iberoamericana y de la SEGIB." },
         lider_ia:{ t:"Lidera la agenda de la IA entre Iberoamérica y Europa.", p:"Como Partner, gana visibilidad de marca en toda la Alianza, participa en el diseño de estándares y policy, y conecta con gobiernos, talento y el ecosistema de startups de la región." },
         eco_startup:{ t:"Forma parte de la red de IA que une Iberoamérica y Europa.", p:"Accede a financiación y grants, a compra pública innovadora y licitaciones, y a visibilidad ante corporates y gobiernos de la región." },
         eco_academica:{ t:"Forma parte de la red de IA que une Iberoamérica y Europa.", p:"Súmate a la red académica: formación de talento, eventos y colaboración transnacional." },
@@ -269,7 +269,7 @@
           ] }
       ],
       VALOR: {
-        gobierno:{ t:"Put your country at the centre of the AI agenda between Ibero-America and Europe.", p:"Open a direct channel for public-private collaboration with the Alliance’s technology leaders. We will contact you to explain the opportunities." },
+        gobierno:{ t:"Put your country at the centre of the AI agenda between Ibero-America and Europe.", p:"Work with the Alliance on projects and on the AI agenda, and open a direct channel for public-private collaboration with the Alliance’s technology leaders. We will contact you to explain the opportunities. The Ibero-American AI Alliance (AI Alliance) is a public-private initiative of Alianza Iberoamericana de IA, S.L., independent of the intergovernmental Alliance approved at the 30th Ibero-American Summit and of SEGIB." },
         lider_ia:{ t:"Lead the AI agenda across Ibero-America and Europe.", p:"As a Partner, gain brand visibility across the Alliance, help shape standards and policy, and connect with governments, talent and the startup ecosystems on both sides of the Atlantic." },
         eco_startup:{ t:"Join the AI network that bridges Ibero-America and Europe.", p:"Access funding and grants, innovative public procurement and tenders, and visibility before corporates and governments." },
         eco_academica:{ t:"Join the AI network that bridges Ibero-America and Europe.", p:"Join the academic network: talent development, events and cross-border collaboration." },
